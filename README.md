@@ -14,6 +14,7 @@ It started as a data-acquisition tool for a weapon-detection computer-vision pro
 
 | Document | For | Content |
 |---|---|---|
+| [Dataset sample](dataset_sample/README.md) | Anyone wanting to see the output | Example images, predicted boxes and the records of a real run |
 | [User instructions](instruction/user_instruction.md) | People using the web page | Step-by-step guide with screenshots |
 | [Architecture](docs/architecture.md) | Developers | Components, data flow, database, security |
 | [Platform and permission matrix](docs/platform_matrix.md) | Anyone asking "may this be downloaded?" | Licence table and per-platform rules |
