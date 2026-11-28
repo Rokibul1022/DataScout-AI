@@ -1,36 +1,32 @@
-# Dataset sample
+# Dataset sample: frames-8
 
-What the agent produces, in two parts.
+A sample of what the agent produces, taken from one real run.
 
-1. **Example images:** 10 frames from 2 Internet Archive videos listed there as public
-   domain. They come from an earlier run of the project.
-2. **Records of a full run (frames-8):** the frame list, predicted boxes and evaluation report, **without
-   images**, because most of that run's videos may be used for private research only.
+- **Images:** 11 of the run's 485 frames, the ones whose licence allows sharing (CC BY).
+- **Records:** the frame list, predicted boxes and evaluation report for **all 485 frames**.
+  The other 474 images are not included: their videos may be used for private research only.
 
-## Example images
+## Files
 
 | Path | Content |
 |---|---|
-| `images/<category>/` | The frames |
+| `images/<category>/` | The 11 shareable frames |
 | `annotated/<category>/` | The same frames with the detector's predicted boxes drawn on |
-| `images.csv` | Source, creator, licence and time of every image |
-| `images_predicted_boxes.jsonl` | Predicted boxes in pixels |
+| `images.csv` | Source, creator, licence and time of each included image |
+| `frames.csv` | All frames: category, source video link, time, size, licence and usage |
+| `predicted_boxes.jsonl` | Predicted boxes for all frames, in pixels |
+| `evaluation_summary.md` | Results per category, detector accuracy, quality and duplicates |
 
-| Source | Creator | Frames |
-|---|---|---|
-| [Bombing of Times Square Armed Forces Recruitment Office](https://archive.org/details/TimesSquareRecruitmentOfficeBombing) | Federal Bureau of Investigation | 9 |
-| [Cowboy Shoots At Audience](https://archive.org/details/CEP146) | Thomas Edison | 1 |
+## Image credit
 
-The licence shown is the one the archive lists; check the source page before reusing an image. A category is
-what the search was looking for, **not a label**: a folder named `weapon_positive` does not mean a weapon is
-visible. Boxes are model predictions that nobody has checked, and they contain mistakes.
+"Excessive mobile addiction is not good." by Jamal70, [source](https://blurt.media/videos/watch/5652701c-ae94-4767-96af-6a0c50571a8e), listed as **CC BY**. Changes:
+still frames were extracted from the video; the copies in `annotated/` also have boxes drawn on them.
 
-**The boxes in these examples are poor.** In the 9 street-camera frames every `gun` box is a false detection: it
-lies on shop signs or vehicles, and the video shows a bombing, with no gun to be seen. In the 1 film frame the
-box covers the whole man rather than the pistol. They are kept to show the detector's real output, and they show
-why predicted boxes must be reviewed before any use.
+All 11 images come from this one video and show one person speaking to the camera. The search filed it
+under `ordinary_hard_negative` (an everyday scene with no weapon). That is a search intention, **not a label**, and
+the images do not show the variety of a full run.
 
-## Records of the frames-8 run
+## The whole run
 
 - Frames in the run's selection: **485**
 - Verified by a person: **0**
@@ -56,12 +52,6 @@ why predicted boxes must be reviewed before any use.
 | `private_research_only` | 474 |
 | `none` | 11 |
 
-| File | Content |
-|---|---|
-| `frames-8_records/frames.csv` | One row per frame: category, source video link, time, size, licence and usage |
-| `frames-8_records/predicted_boxes.jsonl` | Predicted boxes per frame |
-| `frames-8_records/evaluation_summary.md` | Results per category, detector accuracy, quality and duplicates |
-
 ## Layout of a full dataset
 
 ```text
@@ -72,4 +62,5 @@ selections/           selection lists and suggested splits
 eval/ and reports/    quality and evaluation reports
 ```
 
-A source link is not permission to download or reuse a video; each video keeps its owner's terms.
+Boxes are model predictions that nobody has checked, and they contain mistakes. A source link is not permission
+to download or reuse a video; each video keeps its owner's terms.
