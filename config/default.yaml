@@ -1,0 +1,104 @@
+# Default configuration. Every key is validated; unknown keys are rejected.
+storage:
+  root: "D:/video_agent_data/raw_dataset"
+  max_total_gb: 200
+  min_free_gb: 20
+
+# Enabling a platform or a backend makes it available.
+# It never makes a candidate eligible; see docs/platform_matrix.md.
+platforms:
+  youtube: { enabled: true }
+  vimeo: { enabled: true }
+  bilibili: { enabled: true }
+  internet_archive: { enabled: true }
+  wikimedia_commons: { enabled: true }   # reports not_configured until search.contact is set
+  pixabay: { enabled: true }             # stock footage; not_configured until PIXABAY_API_KEY is in .env
+  peertube: { enabled: true }            # federated search (SepiaSearch); no login used
+
+search:
+  results_per_query: 25
+  language: en
+  ytdlp_search_fallback: false     # decided: off
+  bilibili_ytdlp_search: false     # allowed (decided 2026-10-15) but Bilibili answers yt-dlp's search with
+                                   # HTTP 412 without a browser session, which this tool never uses
+  youtube_exclude_terms: [movie, game, gta, trailer, scene]   # added as -word in the CCTV groups
+  youtube_variants: []             # e.g. [{regionCode: IN}, {publishedAfter: '2025-01-01T00:00:00Z'}]; 100 units each
+  youtube_channels: []             # news or police channels (UC... id or @handle) whose uploads are listed
+  user_agent: "video-agent/0.1 (local research dataset tool)"
+
+acquisition:
+  backends: { official_direct: true, local_import: true, ytdlp: false }
+  concurrency: 2
+  rate_limit_per_minute: 6
+  timeout_seconds: 600
+  max_video_mb: 500
+  min_duration_seconds: 3
+  max_duration_seconds: 1800
+  max_videos_per_category: {}         # e.g. {cctv_weapon_positive: 5}; unlisted categories are unlimited
+  min_usable_frames_per_category: 50
+  topup_rounds: 2
+  topup_step: 2
+  allow_partial_category_match: false
+  retry: { max_attempts: 4, base_seconds: 2, max_seconds: 120, jitter: true }
+
+extraction:
+  mode: fixed                      # fixed | scene | motion
+  interval_seconds: 2.0
+  scene_threshold: 0.3
+  motion_threshold: 4.0
+  motion_analysis_fps: 4
+  image_format: jpg
+  jpeg_quality: 2                  # ffmpeg -q:v, 2 is high quality
+  max_side: 1280                   # downscale only, never upscale
+  max_frames_per_video: 600
+  max_frames_per_job: 50000
+  segment_seconds: 120
+
+quality:
+  blur_min: { cctv: 20, ordinary_video: 5, auxiliary_movie: 5 }   # ordinary/movie lowered from 60 after viewing a real run
+  brightness_min: 10
+  brightness_max: 245
+  contrast_min: 8
+  min_height: { cctv: 144, ordinary_video: 240, auxiliary_movie: 240 }
+
+dedup:
+  phash_max_distance: 6
+  temporal_min_gap_seconds: 2
+  temporal_phash_distance: 10
+  embedding:
+    enabled: false
+    backend: descriptor            # descriptor (CPU) | open_clip
+    model: "ViT-B-32"
+    pretrained: "laion2b_s34b_b79k"
+    min_cosine: 0.95
+
+screening:
+  enabled: false
+  # Fine-tuned on YouTube-GDD (person, gun). Benchmarked on its held-out test split; see benchmark_report.
+  model_path: "D:/video_agent_data/_gdd/runs/gdd-yolov8s/weights/best.pt"
+  confidence: 0.5                 # best-F1 threshold for guns on the validation split
+  device: auto
+  keep_only_frames_with_person: false
+  require_weapon_object_in_weapon_categories: false
+  second_opinion_model_path: "C:/Users/hrrok/Desktop/ultralytics/yolov8s-oiv7.pt"   # independent cross-check
+  benchmark_report: "D:/video_agent_data/_gdd/reports/benchmark_finetuned_test_conf50.json"
+  benchmark_images_root: "C:/Users/hrrok/Desktop/video_agent/YouTube-GDD"
+  scene_gate_enabled: true          # CCTV categories: drop studio, mugshot, title-card frames
+  scene_gate_threshold: 0.7
+  cctv_max_gun_box_fraction: 0.4
+  veto_model_path: "C:/Users/hrrok/Desktop/ultralytics/yolov8s-oiv7.pt"   # vetoes gun boxes on jets, cameras, hats
+  veto_confidence: 0.5
+  veto_iou: 0.5
+
+ranking:
+  ideal_duration_seconds: [10, 600]
+  weights:
+    relevance: 0.25
+    concepts: 0.30         # does the metadata fit the category (see discovery/query_planner.py)
+    category_fit: 0.10
+    duration: 0.10
+    resolution: 0.05
+    license: 0.10
+    diversity: 0.10
+
+queries_file: queries.yaml

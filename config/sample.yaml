@@ -1,0 +1,27 @@
+# Small live sample: a few queries, a few short openly licensed videos.
+# Everything not set here uses the defaults in src/video_agent/config.py.
+storage:
+  root: "D:/video_agent_data/raw_dataset"
+  max_total_gb: 5
+  min_free_gb: 20
+
+search:
+  results_per_query: 6
+
+acquisition:
+  max_video_mb: 60
+  min_duration_seconds: 5
+  max_duration_seconds: 600
+  concurrency: 2
+  rate_limit_per_minute: 6
+
+extraction:
+  mode: fixed
+  interval_seconds: 1.0
+  max_frames_per_video: 300
+
+screening:
+  enabled: true
+  model_path: "C:/Users/hrrok/Desktop/ultralytics/yolo11n.pt"
+
+queries_file: queries_sample.yaml

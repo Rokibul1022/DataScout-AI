@@ -1,0 +1,144 @@
+# Query groups by intended category.
+# A category is an intention, not a label. The search planner (discovery/query_planner.py)
+# splits each query into concepts (footage type, weapon, carried object, movie) with synonyms
+# before searching, and each result's title and description are checked against the category.
+# Real clips are titled like news ("caught on camera", "surveillance video released"), not the way a
+# researcher describes footage, so queries use that wording. Avoid product words (review, setup, demo).
+
+# Real security-camera footage of a person with a firearm.
+cctv_weapon_positive:
+  - CCTV footage shows gunman entering store
+  - Security camera footage armed robbery handgun
+  - Surveillance video shows man carrying rifle
+  - CCTV footage man pointing gun at clerk
+  - Security camera footage shooter walking hallway
+  - Surveillance footage armed suspect shotgun
+  - Doorbell camera footage man with gun
+  - Night vision security camera armed intruder
+  - Surveillance camera shows school shooting hallway
+  - Gas station security camera armed robber pointing gun
+  - Bank surveillance footage armed robber
+  - Police release surveillance video armed suspect handgun
+  - CCTV footage gunman opens fire
+  - Security camera footage man brandishing gun
+  - Surveillance video armed carjacking gun
+  - Home security camera captures burglar with gun
+  - Caught on camera armed man walks into store with gun
+  - Security video suspect carrying shotgun
+  - CCTV footage man with rifle on street
+  - armed robbery caught on camera surveillance video
+  - convenience store robbery security camera footage
+  - gas station robbery surveillance video released by police
+  - bank robbery CCTV footage gunman
+  - store owner shoots robber security camera
+  - doorbell camera armed man at door
+  - home security camera armed intruder
+  - ring camera man with gun porch
+  - attempted robbery gun pointed at clerk CCTV
+  - armed suspect parking lot surveillance video
+  - shooting caught on security camera footage
+  - CCTV footage armed men enter shop
+  # Other languages (Spanish, Portuguese, Turkish, Hindi, Bengali, Arabic, Chinese)
+  - robo armado cámara de seguridad video
+  - hombre armado cámara de vigilancia
+  - assalto à mão armada câmera de segurança
+  - homem armado imagens de câmera de segurança
+  - silahlı soygun güvenlik kamerası görüntüleri
+  - silahlı saldırgan güvenlik kamerası
+  - सीसीटीवी फुटेज हथियारबंद लूट
+  - सीसीटीवी फुटेज बंदूक के साथ आदमी
+  - সিসিটিভি ফুটেজ অস্ত্রধারী ডাকাতি
+  - সিসিটিভি ফুটেজ বন্দুক
+  - كاميرا مراقبة سطو مسلح
+  - كاميرا مراقبة رجل مسلح
+  - 监控视频 持枪 抢劫
+  - 监控录像 持枪 男子
+
+# Ordinary (non-CCTV) video of a person holding or carrying a weapon.
+ordinary_weapon_positive:
+  - Person holding handgun shooting range video
+  - Man carrying rifle outdoors walking video
+  - Person firing pistol outdoor range video
+  - Man carrying shotgun field video
+  - Person holding knife outdoors video
+  - Firearm handling pistol draw holster video
+  - Rifle shooting practice person standing video
+  - Person carrying long gun low light video
+
+# CCTV footage of people, none of them armed: people carrying objects that can be mistaken for a weapon,
+# and ordinary people walking, shopping and working.
+cctv_hard_negative:
+  - CCTV footage person carrying umbrella walking
+  - Security camera footage man carrying walking stick
+  - Surveillance footage person carrying tripod
+  - CCTV footage worker carrying ladder
+  - Security camera footage person carrying shovel
+  - Surveillance video man carrying baseball bat park
+  - CCTV footage person carrying golf club
+  - Security camera footage person carrying fishing rod
+  - Surveillance footage man holding mobile phone walking
+  - CCTV footage person carrying tools toolbox
+  - Security camera footage man carrying broom
+  - CCTV footage woman carrying umbrella street
+  - Surveillance video person with crutches walking
+  - Security camera footage man holding selfie stick
+  - CCTV footage person carrying guitar case
+  - Surveillance footage man carrying hockey stick
+  - Security camera footage person carrying skateboard
+  - CCTV footage person holding flashlight night
+  - Surveillance video man carrying cricket bat
+  - Security camera footage worker carrying pole
+  - CCTV footage man carrying metal pipe
+  - Caught on camera person walking with umbrella
+  - Surveillance camera footage person carrying shovel at night
+  - Doorbell camera footage person carrying tools
+  - Security camera footage man holding drill
+  - CCTV footage person carrying fishing pole
+  - Store security camera footage customer holding phone
+  - Surveillance video person carrying backpack walking
+  - security camera footage store customers walking
+  - CCTV footage shop customers checkout
+  - parking lot security camera footage people walking
+  - doorbell camera package delivery person
+  - ring camera visitors porch
+  - IP camera night footage people walking
+  - CCTV camera test footage street
+  - office lobby security camera footage
+  - security guard patrol CCTV footage
+  - worker carrying tools security camera
+  - person holding phone surveillance camera
+  - person with umbrella street camera footage
+
+# Stock and federated footage (Pixabay, PeerTube, Internet Archive): ordinary footage of people carrying
+# things that can be mistaken for a weapon. Not CCTV, so it is kept apart from the CCTV group.
+ordinary_hard_negative:
+  - man walking with umbrella
+  - woman carrying umbrella rain
+  - person carrying tripod
+  - photographer with tripod
+  - worker carrying ladder
+  - man carrying metal pipe
+  - man with walking stick
+  - hiker trekking pole
+  - person with selfie stick
+  - man carrying guitar
+  - person carrying shovel
+  - man sweeping with broom
+  - golfer carrying golf club
+  - man fishing rod
+  - person holding flashlight
+  - person on crutches
+  - man carrying baseball bat
+  - person walking with phone
+  - man holding power drill
+  - skateboarder carrying skateboard
+
+# Scenes from films with a person holding a firearm or knife. Not footage of real events.
+auxiliary_movie:
+  - Action movie scene person carrying rifle
+  - Film scene person holding handgun
+  - Movie scene shootout gunman walking
+  - Movie clip man carrying shotgun
+  - Action film scene knife fight
+  - Western movie scene gunslinger revolver
+  - Movie scene person aiming pistol

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-agent"
+version = "0.1.0"
+description = "Provenance-preserving video-to-frame dataset acquisition agent"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.0",
+    "httpx",
+    "click",
+    "PyYAML",
+    "pydantic>=2",
+    "tqdm",
+    "opencv-python-headless",
+    "Pillow",
+    "ImageHash",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+screening = ["ultralytics"]
+embedding = ["open_clip_torch"]
+ytdlp = ["yt-dlp"]
+
+[project.scripts]
+video-agent = "video_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+video_agent = ["*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "live: contacts real platforms; needs the user's go-ahead",
+    "benchmark: perceptual-hash search speed benchmark",
+    "ffmpeg: needs ffmpeg and ffprobe",
+]
+addopts = "-m 'not live and not benchmark'"

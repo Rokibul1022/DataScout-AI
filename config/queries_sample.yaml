@@ -1,0 +1,18 @@
+# Short queries for the live sample. The Internet Archive search requires every
+# term to match, so the long descriptive queries in queries.yaml return very little there.
+cctv_weapon_positive:
+  - CCTV robbery
+  - security camera robbery
+  - surveillance footage gun
+
+ordinary_weapon_positive:
+  - rifle shooting range
+  - knife demonstration
+
+cctv_hard_negative:
+  - CCTV footage
+  - security camera footage
+  - surveillance camera street
+
+auxiliary_movie:
+  - western film gunfight

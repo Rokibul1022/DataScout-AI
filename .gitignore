@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.env
+raw_dataset/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.part
+build/
+dist/
+
+# collected frames: private research only, show real people, never redistributed
+datasets samples/
+
+# model weights (third-party licences)
+weights/
+*.pt
+
+# third-party dataset copy (1.1 GB) and training outputs
+YouTube-GDD/
+models/
+runs/
